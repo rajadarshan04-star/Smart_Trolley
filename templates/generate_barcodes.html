@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barcode Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white rounded-2xl shadow-xl p-8 max-w-lg w-full text-center">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">Barcode Generator</h1>
+        <p class="text-gray-600 mb-6">Type a number to generate a barcode you can scan. Try `001`, `002`, or `003`.</p>
+
+        <div class="mb-8">
+            <input type="text" id="barcode-input" placeholder="Enter barcode number (e.g., 001)"
+                   class="w-full p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors">
+        </div>
+
+        <div id="barcode-container" class="bg-gray-50 p-6 rounded-lg border border-gray-200 min-h-[150px] flex items-center justify-center">
+            <svg id="barcode-svg" class="w-full"></svg>
+        </div>
+    </div>
+
+    <script>
+        const inputElement = document.getElementById('barcode-input');
+        const barcodeSVG = document.getElementById('barcode-svg');
+
+        function generateBarcode() {
+            const value = inputElement.value.trim();
+            if (value) {
+                JsBarcode(barcodeSVG, value, {
+                    format: "CODE128", 
+                    displayValue: true,
+                    width: 2,
+                    height: 100,
+                    margin: 10
+                });
+            } else {
+                barcodeSVG.innerHTML = '';
+            }
+        }
+
+        inputElement.addEventListener('input', generateBarcode);
+
+        // Generate a default barcode on page load
+        inputElement.value = '001';
+        generateBarcode();
+    </script>
+
+</body>
+</html>
